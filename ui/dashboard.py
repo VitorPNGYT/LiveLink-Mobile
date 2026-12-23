@@ -12,7 +12,8 @@ from kivy.uix.spinner import Spinner
 from kivy.uix.textinput import TextInput
 
 from core.config_manager import ConfigManager
-from core.event_engine import DEFAULT_RULES, EventEngine
+from core.event_engine import EventEngine
+from core.profile_manager import ProfileManager
 
 
 BG = (0.035, 0.055, 0.09, 1)
@@ -28,6 +29,7 @@ class LiveLinkDashboard(BoxLayout):
     def __init__(self, **kwargs):
         super().__init__(orientation="vertical", spacing=dp(10), padding=dp(14), **kwargs)
         self.engine = EventEngine()
+        self.profile_manager = ProfileManager()
         self.config_manager = ConfigManager()
         self.config = self.config_manager.load()
         self.event_count = 0
@@ -95,9 +97,14 @@ class LiveLinkDashboard(BoxLayout):
         self.root_content.add_widget(status_panel)
 
         self._section("PERFIL DE JOGO")
+        self.profile_ids = {
+            "Sonic (demonstração)": "sonic",
+            "Pokémon (demonstração)": "pokemon",
+            "Minecraft (demonstração)": "minecraft",
+        }
         self.profile_spinner = Spinner(
             text="Sonic (demonstração)",
-            values=("Sonic (demonstração)", "Pokémon (demonstração)", "Minecraft (demonstração)"),
+            values=tuple(self.profile_ids.keys()),
             size_hint_y=None,
             height=dp(46),
             background_normal="",
@@ -166,8 +173,17 @@ class LiveLinkDashboard(BoxLayout):
             "Pokémon (demonstração)": "Perfil ilustrativo para desafios e eventos de batalha.",
             "Minecraft (demonstração)": "Perfil ilustrativo para eventos e desafios no mundo.",
         }
-        self.profile_description.text = descriptions.get(selected, "Perfil de demonstração.")
-        self._append_log("Perfil selecionado: " + selected)
+        profile_id = self.profile_ids.get(selected)
+        if not profile_id:
+            return
+        try:
+            profile = self.profile_manager.load(profile_id)
+            self.engine = EventEngine(profile["rules"])
+            self.profile_description.text = profile.get("description", descriptions.get(selected, ""))
+            self._append_log("Perfil carregado: " + selected)
+        except (ValueError, TypeError) as error:
+            self.profile_description.text = "Falha ao carregar perfil: " + str(error)
+            self._append_log("Erro ao carregar perfil: " + str(error))
 
     def _simulate_custom(self, *_):
         username = self.username_input.text.strip() or "ViewerMobile"
