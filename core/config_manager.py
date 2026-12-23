@@ -1,6 +1,7 @@
 """Load and save local LiveLink Mobile configuration files."""
 
 import json
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -28,7 +29,7 @@ class ConfigManager:
     def load(self) -> dict[str, Any]:
         """Load configuration, creating defaults when no file exists."""
         if not self.path.exists():
-            config = dict(DEFAULT_CONFIG)
+            config = deepcopy(DEFAULT_CONFIG)
             self.save(config)
             return config
 
