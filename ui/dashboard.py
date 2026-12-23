@@ -30,6 +30,7 @@ class LiveLinkDashboard(BoxLayout):
         super().__init__(orientation="vertical", spacing=dp(10), padding=dp(14), **kwargs)
         self.engine = EventEngine()
         self.profile_manager = ProfileManager()
+        self.engine = EventEngine(self.profile_manager.load("sonic")["rules"])
         self.config_manager = ConfigManager()
         self.config = self.config_manager.load()
         self.event_count = 0
