@@ -1,52 +1,57 @@
 # LiveLink Mobile
 
-Ferramenta Android para tornar transmissões mobile mais interativas, conectando eventos de lives a overlays e integrações compatíveis com jogos.
+Ferramenta Android em desenvolvimento para tornar transmissões mobile mais interativas, conectando eventos de lives a overlays e integrações compatíveis com jogos.
 
-> **Estado:** protótipo inicial em desenvolvimento. A versão atual contém apenas o núcleo local de eventos; ainda não se conecta ao TikTok, YouTube nem controla jogos.
+> **Estado:** protótipo 0.1.0-dev. O dashboard Kivy, o motor local de eventos, configurações JSON e perfis demonstrativos estão implementados. Não há conexão real com TikTok/YouTube, overlay flutuante de sistema ou controle de jogos nesta versão.
 
-## Objetivos
+## O que já funciona
 
-- Interface simples para streamers mobile.
-- Receber eventos de plataformas por conectores separados.
-- Transformar eventos em ações configuráveis.
-- Exibir overlays durante o jogo.
-- Oferecer perfis específicos para jogos compatíveis.
+- Dashboard mobile-friendly feito com Kivy.
+- Simulação local de curtidas, comentários e presentes.
+- Registro de eventos na interface.
+- Seleção e carregamento de perfis JSON para Sonic, Pokémon e Minecraft.
+- Motor de eventos independente da interface.
+- Salvamento e carregamento de configurações locais.
+- Testes automatizados com unittest.
 
-## Arquitetura planejada
+## Instalação e execução
 
-- `core/`: motor de eventos e configurações.
-- `integrations/`: conectores de plataformas e jogos.
-- `overlay/`: apresentação de notificações e efeitos.
-- `ui/`: interface Android.
-- `profiles/`: perfis de interação em JSON.
-- `tests/`: testes automatizados.
-
-## Desenvolvimento atual
-
-### 0.1.0-dev: Core System
-
-- Motor local de eventos.
-- Regras configuráveis em memória.
-- Configurações JSON locais.
-- Demonstração executável e testes com unittest.
-
-## Executar a demonstração
-
-Requer Python 3.10 ou superior. Não há dependências externas nesta etapa.
+Requer Python 3.10 ou superior e Kivy 2.3.1 ou superior.
 
 ```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Executar os testes
+No Android, use um ambiente Python compatível com Kivy. A disponibilidade e o processo de instalação de Kivy variam conforme o ambiente.
+
+## Testes
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Plataformas e compatibilidade
+## Estrutura
 
-A integração com TikTok e YouTube será implementada em conectores independentes, respeitando as APIs, permissões e limitações de cada plataforma. A integração com jogos dependerá de suporte específico ou de mecanismos de overlay permitidos pelo Android.
+- `core/`: motor de eventos, configurações e perfis.
+- `ui/`: dashboard Kivy.
+- `profiles/`: perfis demonstrativos em JSON.
+- `integrations/`: futuros conectores de plataformas e jogos.
+- `overlay/`: futura camada de apresentação de overlays.
+- `tests/`: testes automatizados.
+- `docs/`: notas técnicas, inclusive limitações Android.
+
+## Próximas etapas
+
+1. Conectores oficiais e independentes para plataformas de live.
+2. Sistema de overlay Android com permissões explícitas.
+3. Serviço Android em primeiro plano para execução persistente.
+4. Integrações específicas com jogos compatíveis.
+5. Empacotamento e testes em aparelhos Android reais.
+
+## Limitações importantes
+
+Um app Kivy comum não pode desenhar automaticamente sobre outros aplicativos nem permanecer ativo sem restrições. Overlays de sistema exigem permissão Android; execução persistente exige integração nativa e serviço em primeiro plano. A integração de jogos depende de suporte específico de cada título. Consulte [notas Android](docs/ANDROID_NOTES.md).
 
 ## Licença
 
