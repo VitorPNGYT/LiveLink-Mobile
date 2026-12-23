@@ -1,0 +1,2 @@
+# Core 0.1.0-dev uses only the Python standard library.
+# UI and Android-specific dependencies will be added in later milestones.
