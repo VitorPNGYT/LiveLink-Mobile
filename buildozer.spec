@@ -20,3 +20,5 @@ android.minapi = 23
 android.archs = arm64-v8a
 android.permissions = INTERNET
 android.accept_sdk_license = True
+
+# CI build target: Android arm64 debug APK.
