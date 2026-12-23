@@ -1,0 +1,20 @@
+{
+  "id": "sonic",
+  "name": "Sonic (demonstração)",
+  "description": "Perfil ilustrativo para eventos temáticos de velocidade e anéis.",
+  "rules": {
+    "gift": {
+      "action": "game",
+      "command": "sonic_ring_burst",
+      "label": "Explosão de anéis (simulada)"
+    },
+    "comment": {
+      "action": "overlay",
+      "message": "Sonic recebeu uma mensagem!"
+    },
+    "like": {
+      "action": "overlay",
+      "message": "A energia de Sonic aumentou!"
+    }
+  }
+}
