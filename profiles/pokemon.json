@@ -1,0 +1,20 @@
+{
+  "id": "pokemon",
+  "name": "Pokémon (demonstração)",
+  "description": "Perfil ilustrativo para desafios e eventos de batalha.",
+  "rules": {
+    "gift": {
+      "action": "game",
+      "command": "pokemon_battle_challenge",
+      "label": "Desafio de batalha (simulado)"
+    },
+    "comment": {
+      "action": "overlay",
+      "message": "Nova mensagem do treinador!"
+    },
+    "like": {
+      "action": "overlay",
+      "message": "A torcida está aumentando!"
+    }
+  }
+}
