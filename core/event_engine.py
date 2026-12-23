@@ -46,6 +46,8 @@ class EventEngine:
 
         if not isinstance(payload, dict):
             raise TypeError("payload must be a dictionary")
+        if "action" in payload:
+            raise ValueError("payload cannot override the action")
 
         self.rules[normalized_type] = {
             "action": action,
