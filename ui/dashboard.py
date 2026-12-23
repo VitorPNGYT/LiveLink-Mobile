@@ -14,6 +14,7 @@ from kivy.uix.textinput import TextInput
 from core.config_manager import ConfigManager
 from core.event_engine import EventEngine
 from core.profile_manager import ProfileManager
+from overlay.overlay_engine import OverlayEngine
 
 
 BG = (0.035, 0.055, 0.09, 1)
@@ -29,6 +30,7 @@ class LiveLinkDashboard(BoxLayout):
     def __init__(self, **kwargs):
         super().__init__(orientation="vertical", spacing=dp(10), padding=dp(14), **kwargs)
         self.engine = EventEngine()
+        self.overlay_engine = OverlayEngine()
         self.profile_manager = ProfileManager()
         self.engine = EventEngine(self.profile_manager.load("sonic")["rules"])
         self.config_manager = ConfigManager()
@@ -197,8 +199,12 @@ class LiveLinkDashboard(BoxLayout):
         self._append_log(
             f"#{self.event_count}  {event_type.upper()} | {username} | ação: {action}"
         )
+        overlay_result = self.overlay_engine.format_event(result)
+        if overlay_result["visible"]:
+            self._append_log("PREVIEW OVERLAY: " + overlay_result["text"])
         if result.get("status") == "accepted" and action == "game":
-            self._append_log("Comando de jogo apenas demonstrado, não executado.")
+            command = result.get("payload", {}).get("command", "unknown")
+            self._append_log("Comando de jogo simulado: " + str(command))
 
     def _append_log(self, message):
         timestamp = datetime.now().strftime("%H:%M:%S")
