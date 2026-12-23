@@ -1,23 +1,15 @@
-"""Local demonstration for the LiveLink Mobile event engine."""
+"""LiveLink Mobile application entry point."""
 
-import json
-
-from core.event_engine import EventEngine
-
-
-def main() -> None:
-    engine = EventEngine()
-
-    demo_events = [
-        {"type": "comment", "username": "ViewerOne", "text": "Olá, live!"},
-        {"type": "like", "username": "ViewerTwo"},
-        {"type": "gift", "username": "ViewerThree"},
-    ]
-
-    for event in demo_events:
-        result = engine.process_event(event)
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+try:
+    from ui.dashboard import run_app
+except ModuleNotFoundError as error:
+    if error.name and error.name.startswith("kivy"):
+        raise SystemExit(
+            "Kivy is required to launch the dashboard. Install dependencies with: "
+            "python -m pip install -r requirements.txt"
+        ) from error
+    raise
 
 
 if __name__ == "__main__":
-    main()
+    run_app()
